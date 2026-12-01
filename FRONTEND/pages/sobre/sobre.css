@@ -1,0 +1,296 @@
+/* Importa os padrões de estilos */
+
+@import './styles/header.css';
+@import './styles/footer.css';
+
+:root {
+    --primary-color: #8C5A3C;
+    --secondary-color: #F5EBE0;
+    --accent-color: #201B1B;
+    --accent-secondary-color: #F6F6F6;
+    --text-color: #201B1B;
+    --page-font: 'Alexandria', sans-serif;
+}
+
+.modoescuro {
+    --primary-color: #48312E;
+    --secondary-color: #201B1B;
+    --accent-color: #F5EBE0;
+    --text-color: #F5EBE0;
+    --accent-secondary-color: #332626;
+    --third-color: #ffc484;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Estilos para o conteúdo principal da página */
+
+body {
+    font-family: var(--page-font);
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    transition: 1s;
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    padding-top: 5rem;
+    padding-bottom: 2rem;
+}
+
+
+.sobre-section {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+}
+
+.sobre-section img {
+    margin-left: 2rem;
+    width: 40%;
+    max-width: 480px;
+    height: auto;
+    border-radius: 12px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.sobre-text-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    width: 60%;
+    padding: 2rem;
+    margin-left: 2rem;
+}
+
+.sobre-title {
+    font-size: 32px;
+    margin-bottom: 2rem;
+
+}
+
+.sobre-description {
+    font-size: 1.1rem;
+    text-align: justify;
+    line-height: 1.5;
+    
+    font-weight: 500;
+}
+
+.sobre-highlight {
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-top: 2rem;
+
+}
+
+/* ====================================
+   MISSÃO E VALORES (Figma 675:1316, adaptado ao desktop)
+   ==================================== */
+
+.missao-valores-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 2rem;
+    padding: 0 3rem;
+}
+
+/* Linha divisória entre as seções, como no app */
+.sobre-divisoria {
+    width: 100%;
+    border: none;
+    border-top: 1px solid var(--text-color);
+    opacity: 0.6;
+}
+
+.missao-valores-conteudo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    max-width: 880px;
+}
+
+.missao-valores-title {
+    font-size: 32px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.missao-valores-title:not(:first-child) {
+    margin-top: 1rem;
+}
+
+.missao-texto,
+.valores-lista {
+    width: 100%;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    text-align: justify;
+}
+
+.valores-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0;
+}
+
+.valores-lista strong {
+    font-weight: 600;
+}
+
+.criadores-section {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.criadores-title {
+    font-size: 32px;
+    margin-bottom: 2rem;
+    color: var(--accent-color);
+}
+
+/* ====================================
+   RESPONSIVIDADE DA PÁGINA SOBRE
+   ==================================== */
+
+/* Tablet — layout horizontal mantido, tamanhos ajustados */
+@media (max-width: 1024px) {
+    .main-content {
+        padding-top: 4rem;
+        padding-bottom: 2rem;
+    }
+
+    .sobre-section {
+        gap: 1.5rem;
+        padding: 0 1.5rem;
+    }
+
+    .sobre-section img {
+        margin-left: 0;
+        width: 42%;
+        max-width: 200px;
+        height: auto;
+        border-radius: 10px;
+    }
+
+    .sobre-text-container {
+        width: 58%;
+        padding: 1.2rem;
+        margin-left: 0;
+    }
+
+    .sobre-title {
+        font-size: 2rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .sobre-description {
+        font-size: 1rem;
+    }
+
+    .sobre-highlight {
+        font-size: 1.2rem;
+        margin-top: 1.2rem;
+    }
+
+    .criadores-title {
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .criadores-section {
+        margin-top: 2rem;
+        padding: 0 1.5rem;
+    }
+}
+
+/* Mobile — colapsa para coluna */
+@media (max-width: 480px) {
+    .main-content {
+        padding-top: 4rem;
+        padding-bottom: 1.5rem;
+    }
+
+    .sobre-section {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 0 1rem;
+    }
+
+    .sobre-section img {
+        width: 100%;
+        max-width: 100%;
+        border-radius: 8px;
+    }
+
+    .sobre-text-container {
+        width: 100%;
+        padding: 1rem;
+        margin-left: 0;
+    }
+
+    .sobre-title {
+        font-size: 1.5rem;
+        margin-bottom: 0.8rem;
+    }
+
+    .sobre-description {
+        font-size: 0.95rem;
+    }
+
+    .sobre-highlight {
+        font-size: 1.05rem;
+        margin-top: 0.8rem;
+    }
+
+    .criadores-title {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .criadores-section {
+        margin-top: 1.5rem;
+        padding: 0 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .missao-valores-section {
+        padding: 0 1rem;
+        gap: 1.5rem;
+    }
+
+    .missao-valores-title {
+        font-size: 24px;
+    }
+
+    .missao-texto,
+    .valores-lista {
+        font-size: 1rem;
+    }
+}
+
+/* Ícone de perfil sem link (ex.: GitHub não informado) */
+.fundadores-links-container a[aria-disabled="true"] {
+    opacity: 0.35;
+    cursor: default;
+}

@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+const base=(process.env.ZEROFRAME_TEST_API??'http://127.0.0.1:5155/api').replace(/\/$/,'');
+const banco=process.env.ZEROFRAME_TEST_DATABASE;
+async function chamar(path,status,{token,method='GET',body}={}) {
+ const headers={...(token?{Authorization:'Bearer '+token}:{}),...(body && !(body instanceof FormData)?{'Content-Type':'application/json'}:{})};
+ const r=await fetch(base+path,{method,headers,body:body instanceof FormData?body:body?JSON.stringify(body):undefined});
+ const text=await r.text(); assert.equal(r.status,status,path+' '+text); return text?JSON.parse(text):null;
+}
+test('painel e cadastro exigem administrador; produto com imagem fica disponível no catálogo',async()=>{
+ assert(banco?.startsWith('ZeroFrame_Rotinas_'),'Use banco isolado ZeroFrame_Rotinas_*.');
+ const dados={nome:'Admin Teste',email:randomUUID()+'@example.com',senha:'Teste12345',telefone:'11999999999'};
+ const cliente=await chamar('/usuarios',201,{method:'POST',body:dados});
+ await chamar('/admin/acesso-painel',401);await chamar('/admin/acesso-painel',403,{token:cliente.token});
+ await chamar('/admin/usuarios',403,{method:'POST',token:cliente.token,body:dados});
+ const id=Number(cliente.usuarioId);assert(Number.isSafeInteger(id));
+ execFileSync('sqlcmd',['-S','(localdb)\\MSSQLLocalDB','-d',banco,'-E','-b','-Q',`UPDATE Usuarios SET Perfil='Administrador' WHERE Id=${id}`]);
+ const admin=await chamar('/usuarios/login',200,{method:'POST',body:dados});assert.equal(admin.perfil,'Administrador');
+ const boot=await fetch(base+'/admin/acesso-painel',{headers:{Authorization:'Bearer '+admin.token}});
+ assert.equal(boot.status,200);assert.equal(boot.headers.get('cache-control'),'no-store');
+ assert.match(boot.headers.get('content-security-policy'),/nonce-/);const html=await boot.text();
+ assert.match(html,/localStorage.setItem\('zf_token'/);assert.match(html,/\/desktop\/pages\/admin\/admin.html/);
+ const novo={...dados,email:randomUUID()+'@example.com'};
+ await chamar('/admin/usuarios',201,{method:'POST',token:admin.token,body:novo});
+ assert.equal((await chamar('/usuarios/login',200,{method:'POST',body:novo})).perfil,'Administrador');
+ await chamar('/admin/usuarios',409,{method:'POST',token:admin.token,body:novo});
+ const cats=await chamar('/categorias',200);const categoria=cats.items[0].id;
+ const foto=readFileSync(new URL('../mobile/assets/images/produtos/camisa-oversized-preta.png',import.meta.url));
+ const form=(id,nome)=>{const f=new FormData();for(const [k,v] of Object.entries({...(id?{Id:id}:{}),Nome:nome,Descricao:'Produto cadastrado no teste administrativo',Preco:99.90,PrecoCusto:40,CategoriaId:categoria,TipoDesconto:'nenhum',Desconto:0,Origem:'Originais',Marca:'Zero Frame',Genero:'Unissex',Cor:'Preto',TipoTamanho:'Roupa',Ativo:true})){f.set(k,String(v));}f.set('ImagemArquivo',new Blob([foto],{type:'image/png'}),'teste.png');return f;};
+ await chamar('/produtos',403,{method:'POST',token:cliente.token,body:form(null,'Sem permissão')});
+ const p=await chamar('/produtos',201,{method:'POST',token:admin.token,body:form(null,'Camisa Admin Teste')});
+ assert(p.id>0);assert.equal(p.preco,99.90,'Preço decimal não pode depender do idioma do Windows.');assert.match(p.imagemUrl,/^\/uploads\/produtos\//);
+ const image=await fetch(new URL(p.imagemUrl,base));assert.equal(image.status,200);
+ await chamar(`/produtos/${p.id}/variacoes`,201,{method:'POST',token:admin.token,body:{tamanho:'M',cor:'Preto',estoque:7}});
+ await chamar(`/produtos/${p.id}`,200,{method:'PUT',token:admin.token,body:form(p.id,'Camisa Admin Editada')});
+ const saved=await chamar(`/produtos/${p.id}`,200);assert.equal(saved.nome,'Camisa Admin Editada');assert.equal(saved.preco,99.90);
+ await image.arrayBuffer();assert.equal(saved.variacoes[0].estoque,7);
+});

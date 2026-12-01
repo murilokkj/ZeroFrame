@@ -1,0 +1,376 @@
+/* Importa os padrões de estilos */
+
+@import './styles/header.css';
+@import './styles/footer.css';
+@import './styles/product-card.css';
+
+:root {
+    --primary-color: #8C5A3C;
+    --secondary-color: #F5EBE0;
+    --accent-color: #201B1B;
+    --accent-secondary-color: #F6F6F6;
+    --text-color: #201B1B;
+    --page-font: 'Alexandria', sans-serif;
+}
+
+.modoescuro {
+    --primary-color: #48312E;
+    --secondary-color: #201B1B;
+    --accent-color: #F5EBE0;
+    --text-color: #F5EBE0;
+    --accent-secondary-color: #332626;
+    --third-color: #ffc484;
+}
+
+body > main {
+    padding: 122px 48px 48px;
+}
+
+/* ====================================
+   PRODUTO (Figma 121:83 / 689:1386)
+   ==================================== */
+
+.main-product-section {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 64px;
+}
+
+/* Imagem + setas: 48 | 16 | 550 | 16 | 48 */
+.main-product-image-container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 0 1 auto;
+}
+
+.slider-images {
+    margin: 0;
+    width: min(550px, 40vw);
+}
+
+.main-product-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 1px solid #ccc;
+    background-color: #FFFFFF;
+}
+
+/* Botão redondo das setas (48px, secundario) */
+.slider-btn {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    color: #F5EBE0;
+    font-size: 28px;
+}
+
+.slider-btn:hover {
+    background-color: var(--primary-color);
+    color: #F5EBE0;
+    filter: brightness(1.15);
+}
+
+/* Coluna de informações: 380px, espaços de 16px */
+.main-product-info-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    width: 380px;
+    flex-shrink: 0;
+}
+
+.main-product-details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    min-height: 0;
+}
+
+.main-product-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.main-product-category {
+    font-size: 16px;
+    font-weight: 300;
+}
+
+.main-product-title {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.main-product-pricing {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.main-product-price {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.main-product-old-price {
+    font-size: 16px;
+    font-weight: 300;
+    text-decoration: line-through;
+}
+
+.main-product-pricing.em-promocao .main-product-price {
+    color: var(--sale-color);
+}
+
+.main-product-price-method {
+    font-size: 16px;
+    font-weight: 300;
+}
+
+.main-product-rating {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 16px;
+    font-weight: 300;
+}
+
+.main-product-rating i {
+    color: var(--star-color);
+    font-size: 16px;
+    -webkit-text-stroke: 1px var(--accent-color);
+}
+
+/* Seleção de tamanho */
+.sizes {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sizes-title {
+    font-size: 16px;
+    font-weight: 300;
+}
+
+.size-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+/* Botão de tamanho: 65x40, raio 2, Archivo 16px */
+.size-option {
+    min-width: 65px;
+    height: 40px;
+    padding: 0 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--accent-secondary-color);
+    color: var(--text-color);
+    border: 0.5px solid rgba(0, 0, 0, 0.25);
+    border-radius: 2px;
+    font-family: 'Archivo', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.size-option:hover:not(:disabled) {
+    border-color: var(--primary-color);
+}
+
+.size-option.selected {
+    background-color: var(--primary-color);
+    color: #F5EBE0;
+}
+
+.size-option:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+.main-product-stock {
+    font-size: 12px;
+    font-weight: 300;
+    margin-top: 4px;
+}
+
+/* Espaço até "adicionar ao carrinho", como no Figma */
+.main-add-to-cart-btn {
+    margin-top: 24px;
+}
+
+/* ====================================
+   AVALIAÇÕES
+   ==================================== */
+
+.product-reviews-section {
+    margin-top: 48px;
+    padding: 0;
+}
+
+.review-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: min(624px, 100%);
+    margin: 4px 0 24px;
+}
+
+.review-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.review-label {
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.review-stars-input {
+    display: flex;
+    gap: 5px;
+}
+
+.review-star {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    color: var(--accent-color);
+}
+
+.review-star .fa-solid {
+    color: var(--star-color);
+    -webkit-text-stroke: 1px var(--accent-color);
+}
+
+.review-star:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.review-field.erro .review-label {
+    color: var(--sale-color);
+}
+
+.review-form textarea {
+    height: 192px;
+    resize: vertical;
+}
+
+.reviews-summary {
+    font-size: 16px;
+    font-weight: 300;
+    margin-bottom: 8px;
+}
+
+.reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: min(624px, 100%);
+}
+
+.review-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 16px;
+    background-color: var(--accent-secondary-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.review-card strong {
+    font-weight: 500;
+}
+
+.review-stars {
+    color: var(--star-color);
+    letter-spacing: 2px;
+}
+
+/* Seções de produtos relacionados */
+.originais-section,
+.multimarcas-section {
+    padding: 0;
+    margin-top: 48px;
+}
+
+/* ====================================
+   RESPONSIVIDADE DA PÁGINA DE PRODUTO
+   ==================================== */
+
+@media (max-width: 1024px) {
+    body > main {
+        padding: 100px 24px 32px;
+    }
+
+    .main-product-section {
+        gap: 32px;
+    }
+
+    .slider-images {
+        width: min(420px, 45vw);
+    }
+
+    .main-product-info-container {
+        width: 320px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-product-section {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .slider-images {
+        width: min(420px, 70vw);
+    }
+
+    .main-product-info-container {
+        width: 100%;
+        max-width: 480px;
+    }
+}
+
+@media (max-width: 480px) {
+    body > main {
+        padding: 80px 16px 24px;
+    }
+
+    .slider-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 18px;
+    }
+
+    .slider-images {
+        width: calc(100vw - 32px - 64px - 32px);
+    }
+
+    .size-option {
+        min-width: 52px;
+        height: 32px;
+        font-size: 14px;
+    }
+}

@@ -1,0 +1,328 @@
+/*
+  ====================================
+  PÁGINA DO PEDIDO (Figma: claro 689:1949 / escuro 689:2104)
+  ====================================
+  Conteúdo em coluna com 16px entre blocos e 48px de margem lateral.
+  Cores e componentes (.zf-card, .zf-btn, .zf-section-label) vêm do style.css.
+*/
+
+body > main.pedido-main {
+    padding: 122px 48px 64px;
+    min-height: 100vh;
+}
+
+.pedido-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    color: var(--text-color);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.pedido-voltar:hover {
+    text-decoration: underline;
+}
+
+.pedido-conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 1344px;
+}
+
+.pedido-carregando {
+    font-size: 16px;
+    font-weight: 300;
+}
+
+.pedido-aviso {
+    padding: 10px 16px;
+    border-radius: 10px;
+    background-color: rgba(52, 199, 89, 0.18);
+    border: 1px solid rgba(52, 199, 89, 0.6);
+    font-size: 14px;
+}
+
+/* Título: "Pedido #0002" (20px) e "Feito em ..." (12px light) */
+.pedido-titulo {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.pedido-numero {
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.pedido-data {
+    font-size: 12px;
+    font-weight: 300;
+}
+
+.pedido-card {
+    width: 100%;
+}
+
+/* ====================================
+   STATUS + LINHA DO TEMPO
+   ==================================== */
+
+.pedido-status {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+}
+
+.pedido-status-titulo {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.pedido-status-frase {
+    font-size: 12px;
+    font-weight: 300;
+}
+
+.pedido-etapas {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0;
+    margin: 0;
+}
+
+.pedido-etapa {
+    display: flex;
+    gap: 16px;
+    min-height: 40px;
+    list-style: none;
+}
+
+.pedido-etapa-marcador {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 24px;
+    flex-shrink: 0;
+}
+
+.pedido-etapa-circulo {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1.5px solid var(--placeholder-color);
+}
+
+.pedido-etapa.concluida .pedido-etapa-circulo {
+    background-color: var(--primary-color);
+    border-color: var(--border-color);
+    color: #F5EBE0;
+    font-size: 10px;
+}
+
+/* Traço até a próxima etapa (2px entre concluídas, 1px até uma pendente) */
+.pedido-etapa-linha {
+    flex: 1;
+    width: 1px;
+    min-height: 16px;
+    margin-bottom: -2px;
+    background-color: var(--placeholder-color);
+}
+
+.pedido-etapa-linha.cheia {
+    width: 2px;
+    background-color: var(--primary-color);
+}
+
+.pedido-etapa-textos {
+    padding-top: 3px;
+    min-width: 0;
+}
+
+.pedido-etapa-rotulo {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--muted-text-color);
+}
+
+.pedido-etapa.concluida .pedido-etapa-rotulo {
+    color: var(--text-color);
+}
+
+.pedido-etapa.atual .pedido-etapa-rotulo {
+    font-weight: 600;
+}
+
+.pedido-etapa-detalhe {
+    font-size: 10px;
+    font-weight: 300;
+    color: var(--muted-text-color);
+}
+
+/* Texto só para leitores de tela */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ====================================
+   ITENS
+   ==================================== */
+
+.pedido-itens {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0;
+}
+
+.pedido-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+}
+
+.pedido-item-foto img {
+    display: block;
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    background-color: #FFFFFF;
+}
+
+.pedido-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.pedido-item-nome {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.pedido-item-variacao {
+    font-size: 10px;
+    font-weight: 300;
+}
+
+.pedido-item-preco {
+    margin-top: 6px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* ====================================
+   ENDEREÇO
+   ==================================== */
+
+.pedido-endereco {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 16px;
+}
+
+.pedido-endereco-icone {
+    font-size: 22px;
+}
+
+.pedido-endereco-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.pedido-endereco-titulo {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.pedido-endereco-rua {
+    font-size: 14px;
+    font-weight: 300;
+}
+
+.pedido-endereco-linha {
+    font-size: 12px;
+    font-weight: 300;
+}
+
+/* ====================================
+   RESUMO DE VALORES
+   ==================================== */
+
+.pedido-resumo {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+}
+
+.pedido-resumo-linhas {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.pedido-resumo-linha {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+.pedido-resumo-total {
+    font-size: 16px;
+}
+
+.pedido-resumo-divisoria {
+    border: none;
+    border-top: 1px solid var(--border-color);
+}
+
+/* "preciso de ajuda com este pedido": 42px, Alexandria Medium 16 */
+.pedido-ajuda {
+    min-height: 42px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+/* Pedido não encontrado */
+.pedido-vazio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 64px 16px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.pedido-vazio i {
+    font-size: 56px;
+}
+
+.pedido-vazio .zf-btn {
+    text-decoration: none;
+    font-weight: 400;
+}
+
+@media (max-width: 768px) {
+    body > main.pedido-main {
+        padding: 96px 16px 48px;
+    }
+}

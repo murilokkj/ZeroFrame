@@ -1,0 +1,161 @@
+/*
+  ====================================
+  ESTILOS DOS CARDS DE PRODUTOS
+  ====================================
+  
+  Define o visual dos cards de produtos mostrados nas seções
+  Suporta tema claro/escuro e efeitos interativos ao hover
+  Inclui estilos para produtos em promoção
+*/
+
+/* ====================================
+   VARIÁVEIS DE TEMA
+   ==================================== */
+
+:root {
+    --primary-color: #8C5A3C;
+    --secondary-color: #F5EBE0;
+    --accent-color: #201B1B;
+    --accent-secondary-color: #F6F6F6;
+    --text-color: #201B1B;
+    --page-font: 'Alexandria', sans-serif;
+}
+
+/* Cores do tema escuro */
+.modoescuro {
+    --primary-color: #48312E;
+    --secondary-color: #201B1B;
+    --accent-color: #F5EBE0;
+    --text-color: #F5EBE0;
+    --accent-secondary-color: #332626;
+    --third-color: #ffc484;
+}
+
+/* ====================================
+   CARD DE PRODUTO (Figma: "Product-Card", 197px, raio 16)
+   ==================================== */
+
+/* Container principal do card */
+.product-card {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    width: 197px;
+    min-height: 318px;
+    padding: 10px 16px 14px;
+    background-color: var(--accent-secondary-color);
+    border-radius: 16px;
+    /* Figma: sombra 0 0 2px rgba(0,0,0,.25) */
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.25);
+    margin-top: 1rem;
+}
+
+/* Efeito ao passar mouse no card */
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    z-index: 10;
+}
+
+.product-link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+/* ====================================
+   INFORMAÇÕES DO PRODUTO
+   ==================================== */
+
+/* Container das informações do produto */
+.product-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex-grow: 1;
+    margin-top: 4px;
+}
+
+/* Imagem do produto (Figma: 165px, quadrada) */
+.product-image {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    background-color: #FFFFFF;
+}
+
+/* Categoria do produto (Alexandria Regular 10px) */
+.product-category {
+    font-size: 10px;
+    font-weight: 400;
+    margin-bottom: 2px;
+}
+
+/* Nome do produto (Alexandria SemiBold 16px) */
+.product-name {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+/* Preço do produto (Alexandria SemiBold 29px) */
+.product-price {
+    font-size: 29px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+/* Parcelamento e estoque (Alexandria Light 12px) */
+.price-installment,
+.product-stock {
+    font-size: 12px;
+    font-weight: 300;
+}
+
+/* ====================================
+   PRODUTOS EM PROMOÇÃO
+   ==================================== */
+
+/* Preço em vermelho para produtos em promoção */
+.product-sale .product-price {
+    color: var(--sale-color, #FD3737);
+}
+
+/* Preço original riscado para produtos em promoção */
+.product-sale .product-discount {
+    text-decoration: line-through;
+    font-weight: 300;
+    font-size: 12px;
+}
+
+/* ====================================
+   RESPONSIVIDADE DOS CARDS
+   ==================================== */
+
+@media (max-width: 1024px) {
+    .product-card {
+        width: clamp(150px, 18vw, 197px);
+    }
+
+    .product-price {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-card {
+        width: clamp(140px, 44vw, 180px);
+        min-height: 0;
+        padding: 10px;
+    }
+
+    .product-price {
+        font-size: 20px;
+    }
+
+    .product-name {
+        font-size: 14px;
+    }
+}

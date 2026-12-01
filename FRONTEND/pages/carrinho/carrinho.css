@@ -1,0 +1,415 @@
+/*
+  ====================================
+  ESTILOS DA PÁGINA CARRINHO
+  ====================================
+  
+  Define os estilos específicos para a página do carrinho de compras
+  Inclui listagem de produtos, checkboxes, preços e resumo do carrinho
+  Suporta tema claro e escuro
+*/
+
+/* Importa os estilos globais de header e footer */
+
+@import './styles/header.css';
+@import './styles/footer.css';
+
+/* ====================================
+   VARIÁVEIS DE TEMA
+   ==================================== */
+
+:root {
+    --primary-color: #8C5A3C;
+    --secondary-color: #F5EBE0;
+    --accent-color: #201B1B;
+    --accent-secondary-color: #F6F6F6;
+    --text-color: #201B1B;
+    --page-font: 'Alexandria', sans-serif;
+}
+
+/* Cores do tema escuro */
+.modoescuro {
+    --primary-color: #48312E;
+    --secondary-color: #201B1B;
+    --accent-color: #F5EBE0;
+    --text-color: #F5EBE0;
+    --accent-secondary-color: #332626;
+    --third-color: #ffc484;
+}
+
+/* Reset global */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ====================================
+   LAYOUT PRINCIPAL (Figma 223:740 / 689:2408)
+   ==================================== */
+
+main.main-content {
+    padding: 142px 48px 64px;
+    min-height: 100vh;
+}
+
+/* Itens (até 860px) + resumo (422px), 64px entre eles */
+.main-content {
+    display: flex;
+    /* header.css deixa todo <main> em coluna; aqui são duas colunas */
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 64px;
+}
+
+.carrinho-container {
+    flex: 1 1 860px;
+    max-width: 860px;
+    min-width: 0;
+}
+
+.carrinho-title {
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 16px;
+}
+
+.carrinho-itens-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ====================================
+   ITEM DO CARRINHO
+   ==================================== */
+
+.carrinho-item-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 160px;
+    padding: 16px;
+    filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.25));
+}
+
+.carrinho-item-produto {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    min-width: 0;
+}
+
+/* Caixa de seleção 16px, borda 2px na cor do texto */
+.carrinho-item-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    border: 2px solid var(--accent-color);
+    background-color: transparent;
+    display: inline-grid;
+    place-content: center;
+    cursor: pointer;
+}
+
+.carrinho-item-checkbox::after {
+    content: "";
+    width: 10px;
+    height: 6px;
+    border-left: 2px solid var(--secondary-color);
+    border-bottom: 2px solid var(--secondary-color);
+    transform: rotate(-45deg) translate(1px, -1px);
+    opacity: 0;
+}
+
+.carrinho-item-checkbox:checked {
+    background-color: var(--accent-color);
+}
+
+.carrinho-item-checkbox:checked::after {
+    opacity: 1;
+}
+
+.carrinho-item-checkbox:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.carrinho-item-link {
+    flex-shrink: 0;
+}
+
+.carrinho-item-image {
+    display: block;
+    width: 128px;
+    height: 128px;
+    object-fit: cover;
+    background-color: #FFFFFF;
+}
+
+.carrinho-item-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.carrinho-item-categoria {
+    font-size: 16px;
+    font-weight: 300;
+}
+
+.carrinho-item-nome {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.carrinho-item-variacao {
+    font-size: 14px;
+    font-weight: 300;
+}
+
+.carrinho-item-precos {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.carrinho-item-price {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.carrinho-item-price.em-promocao {
+    color: var(--sale-color);
+}
+
+.carrinho-item-precoanterior {
+    font-size: 20px;
+    font-weight: 300;
+    text-decoration: line-through;
+}
+
+/* Lixeira em cima, quantidade embaixo */
+.carrinho-item-controles {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    align-self: stretch;
+    flex-shrink: 0;
+}
+
+.carrinho-btn-remover {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--accent-secondary-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--sale-color);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.carrinho-btn-remover:hover {
+    background-color: rgba(253, 55, 55, 0.1);
+}
+
+.carrinho-quantidade {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px;
+    background-color: var(--accent-secondary-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.carrinho-quantidade-btn {
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    border-radius: 6px;
+    color: var(--accent-color);
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.carrinho-quantidade-btn:hover:not(:disabled) {
+    background-color: var(--border-color);
+}
+
+.carrinho-quantidade-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.carrinho-quantidade-valor {
+    min-width: 12px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* ====================================
+   RESUMO (card de 422px)
+   ==================================== */
+
+.carrinho-summary {
+    position: sticky;
+    top: 112px;
+    flex: 0 0 422px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.25));
+}
+
+.carrinho-selecionados {
+    font-size: 20px;
+    font-weight: 300;
+}
+
+.carrinho-summary-conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.carrinho-summary-title {
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.carrinho-summary-fotos {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.carrinho-summary-fotos:empty {
+    display: none;
+}
+
+.carrinho-summary-fotos li,
+.carrinho-summary-fotos img {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+}
+
+.carrinho-summary-fotos img {
+    object-fit: cover;
+    background-color: #FFFFFF;
+}
+
+.carrinho-summary-extra {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--border-color);
+    font-size: 16px;
+}
+
+.carrinho-summary-linhas {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.carrinho-summary-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.carrinho-summary-item-light {
+    font-weight: 300;
+}
+
+.total-desconto p:last-child {
+    color: var(--sale-color);
+}
+
+.finalizar-compra-button {
+    min-height: 58px;
+    gap: 8px;
+}
+
+.finalizar-compra-button i {
+    font-size: 26px;
+}
+
+/* ====================================
+   RESPONSIVIDADE DO CARRINHO
+   ==================================== */
+
+@media (max-width: 1200px) {
+    .main-content {
+        gap: 32px;
+    }
+
+    .carrinho-summary {
+        flex-basis: 340px;
+    }
+}
+
+@media (max-width: 900px) {
+    main.main-content {
+        padding: 100px 24px 48px;
+    }
+
+    .main-content {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .carrinho-container,
+    .carrinho-summary {
+        flex: none;
+        width: 100%;
+        max-width: none;
+    }
+
+    .carrinho-summary {
+        position: static;
+    }
+}
+
+@media (max-width: 560px) {
+    main.main-content {
+        padding: 80px 12px 32px;
+    }
+
+    .carrinho-item-produto {
+        gap: 12px;
+    }
+
+    .carrinho-item-image {
+        width: 80px;
+        height: 80px;
+    }
+
+    .carrinho-item-nome,
+    .carrinho-item-price,
+    .carrinho-item-precoanterior {
+        font-size: 16px;
+    }
+
+    .carrinho-item-categoria {
+        font-size: 12px;
+    }
+}
